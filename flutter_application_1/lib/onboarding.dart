@@ -58,7 +58,6 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
     final screenWidth = MediaQuery.of(context).size.width;
     final isWideScreen = screenWidth > 600;
     final maxContentWidth = isWideScreen ? 600.0 : screenWidth;
-
     return Scaffold(
       backgroundColor: Colors.white,
       body: SafeArea(

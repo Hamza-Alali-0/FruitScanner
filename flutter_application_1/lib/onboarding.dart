@@ -13,19 +13,19 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
 
   final List<OnboardingData> _onboardingData = [
     OnboardingData(
-      image: 'assets/images/onboarding1.jpg',
+      image: 'assets/images/onboarding/onboarding1.jpg',
       title: 'Bienvenue',
       description:
           'Découvrez notre application intelligente de classification d\'images par IA. Identifiez facilement les objets autour de vous.',
     ),
     OnboardingData(
-      image: 'assets/images/onboarding2.jpg',
+      image: 'assets/images/onboarding/onboarding2.jpg',
       title: 'Classification IA',
       description:
           'Utilisez notre modèle d\'intelligence artificielle pour classifier vos images en temps réel avec précision.',
     ),
     OnboardingData(
-      image: 'assets/images/onboarding3.jpg',
+      image: 'assets/images/onboarding/onboarding3.jpg',
       title: 'Reconnaissance Vocale',
       description:
           'Interagissez avec l\'application par la voix. Demandez et recevez les résultats de classification vocalement.',

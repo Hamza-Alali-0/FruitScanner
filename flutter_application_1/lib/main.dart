@@ -1,9 +1,13 @@
 import 'package:flutter/material.dart';
-import 'SignIn.dart';
-import 'SignUp.dart';
+import 'authentication/SignIn.dart';
+import 'authentication/SignUp.dart';
 import 'home.dart';
 import 'vocalrecognition.dart';
 import 'onboarding.dart';
+import 'ANNCNN/ann_screen.dart';
+import 'cnn_screen.dart';
+import 'profile_screen.dart';
+import 'history_screen.dart';
 
 void main() {
   runApp(const MyApp());
@@ -26,6 +30,10 @@ class MyApp extends StatelessWidget {
         '/signup': (context) => const SignUpScreen(),
         '/home': (context) => HomeScreen(),
         '/vocalrecognition': (context) => const VocalRecognitionScreen(),
+        '/ann': (context) => const ANNScreen(),
+        '/cnn': (context) => const CNNScreen(),
+        '/profile': (context) => const ProfileScreen(),
+        '/history': (context) => const HistoryScreen(),
       },
       initialRoute: '/onboarding',
     );

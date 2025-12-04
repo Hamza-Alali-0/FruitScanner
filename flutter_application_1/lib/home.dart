@@ -1,8 +1,9 @@
+import 'dart:async';
 import 'package:flutter/material.dart';
-import 'package:flutter_application_1/drawer.dart';
+import 'package:flutter_application_1/ANNCNN/drawer.dart';
 
 class HomeScreen extends StatefulWidget {
-  HomeScreen({super.key});
+  const HomeScreen({super.key});
 
   @override
   State<HomeScreen> createState() => _HomeScreenState();
@@ -12,21 +13,70 @@ class _HomeScreenState extends State<HomeScreen> {
   final GlobalKey<ScaffoldState> _scaffoldKey = GlobalKey<ScaffoldState>();
   final TextEditingController _searchController = TextEditingController();
 
-  final List<_QuickLink> _quickLinks = [
-    _QuickLink(icon: Icons.camera_alt_rounded, title: 'Classification', subtitle: 'Scanner une image', color: Colors.blue, route: '/cnn', recommended: true),
-    _QuickLink(icon: Icons.show_chart_rounded, title: 'Prédiction', subtitle: 'Tendances du stock', color: Colors.green, route: '/stock', recommended: false),
-    _QuickLink(icon: Icons.mic_rounded, title: 'Assistant vocal', subtitle: 'Commandes vocales', color: Colors.purple, route: '/vocalrecognition', recommended: false),
-    _QuickLink(icon: Icons.settings_suggest_rounded, title: 'Paramètres', subtitle: 'Configurer l\'app', color: Colors.grey, route: '/settings', recommended: false),
-  ];
+  int _selectedCategoryIndex = 0;
 
-  final List<_ActivityItem> _activities = [
-    _ActivityItem(icon: Icons.camera_alt, title: 'Image analysée', subtitle: 'Pomme identifiée avec 92% de confiance', time: '2 min'),
-    _ActivityItem(icon: Icons.cloud_upload, title: 'Modèle déployé', subtitle: 'Nouvelle version 1.2 disponible', time: '1 h'),
-    _ActivityItem(icon: Icons.person_add, title: 'Nouvel utilisateur', subtitle: 'Compte créé: pierre@example.com', time: '3 h'),
+  // Promo carousel state
+  final List<String> _promoImages = [
+    'assets/images/banners/banner1.jpg',
+    'assets/images/banners/banner2.jpg',
+  ];
+  late PageController _promoPageController;
+  int _promoIndex = 0;
+  Timer? _promoTimer;
+
+  final List<String> _categories = ['All', 'ANN', 'CNN', 'RNN', 'Stock'];
+
+  final List<_ToolCard> _tools = [
+    _ToolCard(
+      image: 'assets/images/1.jpg',
+      title: 'Classification ANN',
+      subtitle: 'Réseau de neurones',
+      route: '/cnn',
+    ),
+    _ToolCard(
+      image: 'assets/images/2.jpg',
+      title: 'Classification CNN',
+      subtitle: 'Vision par ordinateur',
+      route: '/cnn',
+    ),
+    _ToolCard(
+      image: 'assets/images/3.jpg',
+      title: 'Prédiction Stock',
+      subtitle: 'Analyse temporelle',
+      route: '/stock',
+    ),
+    _ToolCard(
+      image: 'assets/images/4.jpg',
+      title: 'Assistant Vocal',
+      subtitle: 'Commandes vocales',
+      route: '/vocalrecognition',
+    ),
   ];
 
   @override
+  void initState() {
+    super.initState();
+    _promoPageController = PageController();
+    _startPromoAutoScroll();
+  }
+
+  void _startPromoAutoScroll() {
+    _promoTimer = Timer.periodic(const Duration(seconds: 4), (timer) {
+      if (_promoPageController.hasClients) {
+        final nextPage = (_promoIndex + 1) % _promoImages.length;
+        _promoPageController.animateToPage(
+          nextPage,
+          duration: const Duration(milliseconds: 400),
+          curve: Curves.easeInOut,
+        );
+      }
+    });
+  }
+
+  @override
   void dispose() {
+    _promoTimer?.cancel();
+    _promoPageController.dispose();
     _searchController.dispose();
     super.dispose();
   }
@@ -35,75 +85,28 @@ class _HomeScreenState extends State<HomeScreen> {
     _scaffoldKey.currentState?.openDrawer();
   }
 
-  void _onQuickLinkTap(_QuickLink link) {
-    // If route exists, navigate; otherwise show placeholder
-    if (link.route != null) {
-      Navigator.pushNamed(context, link.route!);
-    } else {
-      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('${link.title} tapped')));
-    }
-  }
-
   @override
   Widget build(BuildContext context) {
-    final screenWidth = MediaQuery.of(context).size.width;
-    final isWide = screenWidth > 900;
-    final padding = EdgeInsets.symmetric(horizontal: isWide ? 48 : 20, vertical: 20);
-
     return Scaffold(
       key: _scaffoldKey,
       backgroundColor: Colors.white,
       drawer: const AppDrawer(),
       body: SafeArea(
         child: SingleChildScrollView(
-          padding: padding,
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Row(
-                children: [
-                  // Drawer button
-                  Material(
-                    color: Colors.white,
-                    elevation: 2,
-                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-                    child: IconButton(
-                      icon: const Icon(Icons.menu_rounded, color: Colors.black87),
-                      onPressed: _openDrawer,
-                    ),
-                  ),
-                  const SizedBox(width: 12),
-                  // spacer
-                  const Expanded(child: SizedBox()),
-                  // Logo on the right
-                  Container(
-                    width: 44,
-                    height: 44,
-                    decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(10),
-                    ),
-                    child: Image.asset('assets/images/logo.png', width: 44, height: 44, errorBuilder: (c, e, s) => const Icon(Icons.camera_alt)),
-                  ),
-                ],
-              ),
+              const SizedBox(height: 16),
+              _buildTopBar(),
               const SizedBox(height: 20),
-
-              // Greeting + subtitle
-              const Text('Bonjour, Jean Dupont', style: TextStyle(fontSize: 22, fontWeight: FontWeight.w700)),
-              const SizedBox(height: 6),
-              const Text('Que voulez-vous faire aujourd\'hui ?', style: TextStyle(color: Colors.black54)),
-              const SizedBox(height: 18),
-
-              // Search bar
               _buildSearchBar(),
               const SizedBox(height: 20),
-
-              // Smart quick links (grid)
-              _buildQuickLinksGrid(),
-              const SizedBox(height: 18),
-
-              // Latest actions
-              _buildLatestActions(),
+              _buildPromoBanner(),
+              const SizedBox(height: 24),
+              _buildCategoriesSection(),
+              const SizedBox(height: 20),
+              _buildToolsGrid(),
+              const SizedBox(height: 24),
             ],
           ),
         ),
@@ -111,151 +114,423 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 
-  Widget _buildSearchBar() {
-    return Container(
-      decoration: BoxDecoration(
-        color: Colors.grey[100],
-        borderRadius: BorderRadius.circular(14),
-        border: Border.all(color: Colors.grey.shade200),
-      ),
-      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+  Widget _buildTopBar() {
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 20),
       child: Row(
         children: [
-          const Icon(Icons.search_rounded, color: Colors.black54),
-          const SizedBox(width: 12),
-          Expanded(
-            child: TextField(
-              controller: _searchController,
-              decoration: const InputDecoration(
-                hintText: 'Rechercher outils, images, activités...',
-                border: InputBorder.none,
-                isDense: true,
-              ),
-              onSubmitted: (v) => ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('Recherche: $v'))),
-            ),
-          ),
-          IconButton(
-            icon: const Icon(Icons.tune_rounded, color: Colors.black54),
-            onPressed: () => ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Filtre'))),
-          ),
-        ],
-      ),
-    );
-  }
-
-  Widget _buildQuickLinksGrid() {
-    return GridView.builder(
-      shrinkWrap: true,
-      physics: const NeverScrollableScrollPhysics(),
-      gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-        crossAxisCount: 2,
-        mainAxisSpacing: 12,
-        crossAxisSpacing: 12,
-        childAspectRatio: 1.9,
-      ),
-      itemCount: _quickLinks.length,
-      itemBuilder: (context, index) {
-        final link = _quickLinks[index];
-        return GestureDetector(
-          onTap: () => _onQuickLinkTap(link),
-          child: Container(
-            padding: const EdgeInsets.all(12),
+          // Menu button
+          Container(
+            width: 44,
+            height: 44,
             decoration: BoxDecoration(
-              color: Colors.white,
+              color: Colors.grey[100],
               borderRadius: BorderRadius.circular(12),
-              border: Border.all(color: Colors.grey.shade100),
-              boxShadow: [BoxShadow(color: Colors.black.withOpacity(0.02), blurRadius: 8, offset: const Offset(0, 6))],
             ),
-            child: Stack(
+            child: IconButton(
+              icon: const Icon(
+                Icons.grid_view_rounded,
+                color: Colors.black87,
+                size: 22,
+              ),
+              onPressed: _openDrawer,
+            ),
+          ),
+          const SizedBox(width: 16),
+          // Center location / title
+          Expanded(
+            child: Column(
               children: [
-                Positioned.fill(
-                  child: Column(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    crossAxisAlignment: CrossAxisAlignment.center,
-                    children: [
-                      Container(
-                        width: 72,
-                        height: 72,
-                        decoration: BoxDecoration(
-                          color: link.color.withOpacity(0.12),
-                          borderRadius: BorderRadius.circular(20),
-                        ),
-                        child: Icon(link.icon, color: link.color, size: 36),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    const SizedBox(width: 4),
+                    const Text(
+                      'FruitScanner',
+                      style: TextStyle(
+                        fontSize: 14,
+                        fontWeight: FontWeight.w600,
                       ),
-                      const SizedBox(height: 12),
-                      Text(link.title, style: const TextStyle(fontWeight: FontWeight.w700)),
-                      const SizedBox(height: 6),
-                      Text(link.subtitle, style: const TextStyle(color: Colors.black54, fontSize: 12)),
-                    ],
-                  ),
-                ),
-                if (link.recommended)
-                  Positioned(
-                    right: 8,
-                    top: 8,
-                    child: Container(
-                      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-                      decoration: BoxDecoration(color: Colors.orange.shade100, borderRadius: BorderRadius.circular(16)),
-                      child: const Text('Recommandé', style: TextStyle(fontSize: 11, color: Colors.orange)),
                     ),
-                  ),
+                  ],
+                ),
               ],
             ),
           ),
-        );
-      },
-    );
-  }
-
-  Widget _buildLatestActions() {
-    return Container(
-      width: double.infinity,
-      padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(12),
-        boxShadow: [BoxShadow(color: Colors.black.withOpacity(0.03), blurRadius: 12, offset: const Offset(0, 8))],
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              const Text('Dernières activités', style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700)),
-              TextButton(onPressed: () => ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Voir tout'))), child: const Text('Voir tout')),
-            ],
+          const SizedBox(width: 16),
+          // Right: app logo
+          Container(
+            width: 44,
+            height: 44,
+            decoration: BoxDecoration(
+              color: Colors.grey[100],
+              borderRadius: BorderRadius.circular(12),
+            ),
+            child: Padding(
+              padding: const EdgeInsets.all(6.0),
+              child: Image.asset(
+                'assets/images/logo.png',
+                fit: BoxFit.contain,
+                errorBuilder: (context, error, stackTrace) =>
+                    const SizedBox.shrink(),
+              ),
+            ),
           ),
-          const SizedBox(height: 8),
-          ..._activities.map((a) => ListTile(
-                contentPadding: EdgeInsets.zero,
-                leading: Container(width: 44, height: 44, decoration: BoxDecoration(color: Colors.grey[100], borderRadius: BorderRadius.circular(10)), child: Icon(a.icon, color: Colors.black54)),
-                title: Text(a.title, style: const TextStyle(fontWeight: FontWeight.w600)),
-                subtitle: Text(a.subtitle, style: const TextStyle(color: Colors.black54)),
-                trailing: Text(a.time, style: const TextStyle(color: Colors.black45, fontSize: 12)),
-              ))
         ],
       ),
     );
   }
+
+  Widget _buildSearchBar() {
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 20),
+      child: Container(
+        height: 52,
+        decoration: BoxDecoration(
+          color: Colors.grey[100],
+          borderRadius: BorderRadius.circular(14),
+        ),
+        child: Row(
+          children: [
+            const SizedBox(width: 16),
+            Icon(Icons.search_rounded, color: Colors.grey[500]),
+            const SizedBox(width: 12),
+            Expanded(
+              child: TextField(
+                controller: _searchController,
+                decoration: InputDecoration(
+                  hintText: 'Search',
+                  hintStyle: TextStyle(color: Colors.grey[400], fontSize: 15),
+                  border: InputBorder.none,
+                  isDense: true,
+                ),
+              ),
+            ),
+            Container(
+              width: 44,
+              height: 44,
+              margin: const EdgeInsets.only(right: 4),
+              decoration: BoxDecoration(
+                color: Colors.grey[200],
+                borderRadius: BorderRadius.circular(12),
+              ),
+              child: Icon(
+                Icons.tune_rounded,
+                color: Colors.grey[600],
+                size: 20,
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildPromoBanner() {
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 20),
+      child: SizedBox(
+        height: 160,
+        child: ClipRRect(
+          borderRadius: BorderRadius.circular(20),
+          child: Stack(
+            children: [
+              // Full-background image carousel
+              PageView.builder(
+                controller: _promoPageController,
+                itemCount: _promoImages.length,
+                onPageChanged: (i) => setState(() => _promoIndex = i),
+                itemBuilder: (context, index) {
+                  return Image.asset(
+                    _promoImages[index],
+                    fit: BoxFit.cover,
+                    width: double.infinity,
+                    height: double.infinity,
+                    errorBuilder: (c, e, s) => Container(
+                      color: Colors.blue.shade200,
+                      child: const Center(
+                        child: Icon(Icons.image, size: 48, color: Colors.white),
+                      ),
+                    ),
+                  );
+                },
+              ),
+              // Dark overlay for text readability
+              Container(
+                decoration: BoxDecoration(
+                  gradient: LinearGradient(
+                    colors: [
+                      Colors.black.withOpacity(0.5),
+                      Colors.black.withOpacity(0.2),
+                    ],
+                    begin: Alignment.centerLeft,
+                    end: Alignment.centerRight,
+                  ),
+                ),
+              ),
+              // Overlay content
+              Padding(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 18,
+                  vertical: 14,
+                ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Text(
+                      'Dec 4 - Dec 31',
+                      style: TextStyle(
+                        color: Colors.white.withOpacity(0.85),
+                        fontSize: 11,
+                        fontWeight: FontWeight.w500,
+                      ),
+                    ),
+                    const SizedBox(height: 4),
+                    const Text(
+                      'Découvrez nos\nmodèles IA',
+                      style: TextStyle(
+                        color: Colors.white,
+                        fontSize: 18,
+                        fontWeight: FontWeight.bold,
+                        height: 1.15,
+                      ),
+                    ),
+                    const SizedBox(height: 10),
+                    ElevatedButton(
+                      onPressed: () {},
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: Colors.white,
+                        foregroundColor: Colors.black,
+                        elevation: 0,
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 18,
+                          vertical: 8,
+                        ),
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(24),
+                        ),
+                        minimumSize: Size.zero,
+                        tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                      ),
+                      child: const Text(
+                        'Explorer',
+                        style: TextStyle(
+                          fontSize: 14,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              // Indicator dots
+              Positioned(
+                right: 16,
+                bottom: 16,
+                child: Row(
+                  children: List.generate(
+                    _promoImages.length,
+                    (i) => AnimatedContainer(
+                      duration: const Duration(milliseconds: 300),
+                      margin: const EdgeInsets.symmetric(horizontal: 3),
+                      width: _promoIndex == i ? 20 : 8,
+                      height: 8,
+                      decoration: BoxDecoration(
+                        color: _promoIndex == i
+                            ? Colors.white
+                            : Colors.white.withOpacity(0.5),
+                        borderRadius: BorderRadius.circular(8),
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildCategoriesSection() {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 20),
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              const Text(
+                'Categories',
+                style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+              ),
+              Text(
+                'See All',
+                style: TextStyle(fontSize: 14, color: Colors.grey[500]),
+              ),
+            ],
+          ),
+        ),
+        const SizedBox(height: 16),
+        SizedBox(
+          height: 40,
+          child: ListView.builder(
+            scrollDirection: Axis.horizontal,
+            padding: const EdgeInsets.symmetric(horizontal: 20),
+            itemCount: _categories.length,
+            itemBuilder: (context, index) {
+              final isSelected = _selectedCategoryIndex == index;
+              return GestureDetector(
+                onTap: () => setState(() => _selectedCategoryIndex = index),
+                child: Container(
+                  margin: const EdgeInsets.only(right: 12),
+                  padding: const EdgeInsets.symmetric(horizontal: 24),
+                  decoration: BoxDecoration(
+                    color: isSelected ? Colors.black : Colors.white,
+                    borderRadius: BorderRadius.circular(20),
+                    border: Border.all(
+                      color: isSelected ? Colors.black : Colors.grey.shade300,
+                    ),
+                  ),
+                  alignment: Alignment.center,
+                  child: Text(
+                    _categories[index],
+                    style: TextStyle(
+                      color: isSelected ? Colors.white : Colors.black87,
+                      fontWeight: FontWeight.w500,
+                    ),
+                  ),
+                ),
+              );
+            },
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget _buildToolsGrid() {
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 20),
+      child: GridView.builder(
+        shrinkWrap: true,
+        physics: const NeverScrollableScrollPhysics(),
+        gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+          crossAxisCount: 2,
+          mainAxisSpacing: 16,
+          crossAxisSpacing: 16,
+          childAspectRatio: 0.75,
+        ),
+        itemCount: _tools.length,
+        itemBuilder: (context, index) {
+          final tool = _tools[index];
+          return GestureDetector(
+            onTap: () {
+              if (tool.route != null) {
+                Navigator.pushNamed(context, tool.route!);
+              }
+            },
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Expanded(
+                  child: Stack(
+                    children: [
+                      Container(
+                        width: double.infinity,
+                        decoration: BoxDecoration(
+                          color: Colors.grey[100],
+                          borderRadius: BorderRadius.circular(16),
+                        ),
+                        child: ClipRRect(
+                          borderRadius: BorderRadius.circular(16),
+                          child: Image.asset(
+                            tool.image,
+                            fit: BoxFit.cover,
+                            errorBuilder: (c, e, s) => Center(
+                              child: Icon(
+                                Icons.image,
+                                size: 48,
+                                color: Colors.grey[400],
+                              ),
+                            ),
+                          ),
+                        ),
+                      ),
+                      Positioned(
+                        right: 12,
+                        top: 12,
+                        child: Container(
+                          width: 36,
+                          height: 36,
+                          decoration: BoxDecoration(
+                            color: Colors.white,
+                            borderRadius: BorderRadius.circular(10),
+                          ),
+                          child: Icon(
+                            Icons.favorite_border,
+                            size: 20,
+                            color: Colors.grey[400],
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                const SizedBox(height: 12),
+                Text(
+                  tool.title,
+                  style: const TextStyle(
+                    fontWeight: FontWeight.w600,
+                    fontSize: 14,
+                  ),
+                ),
+                const SizedBox(height: 4),
+                Row(
+                  children: [
+                    Text(
+                      tool.subtitle,
+                      style: TextStyle(color: Colors.grey[500], fontSize: 12),
+                    ),
+                    const Spacer(),
+                    Row(
+                      children: List.generate(
+                        4,
+                        (i) => Container(
+                          width: 6,
+                          height: 6,
+                          margin: const EdgeInsets.only(left: 3),
+                          decoration: BoxDecoration(
+                            color: i == 0 ? Colors.black : Colors.grey[300],
+                            shape: BoxShape.circle,
+                          ),
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ],
+            ),
+          );
+        },
+      ),
+    );
+  }
 }
 
-class _QuickLink {
-  final IconData icon;
+class _ToolCard {
+  final String image;
   final String title;
   final String subtitle;
-  final Color color;
   final String? route;
-  final bool recommended;
 
-  _QuickLink({required this.icon, required this.title, required this.subtitle, required this.color, this.route, this.recommended = false});
-}
-
-class _ActivityItem {
-  final IconData icon;
-  final String title;
-  final String subtitle;
-  final String time;
-
-  _ActivityItem({required this.icon, required this.title, required this.subtitle, required this.time});
+  _ToolCard({
+    required this.image,
+    required this.title,
+    required this.subtitle,
+    this.route,
+  });
 }

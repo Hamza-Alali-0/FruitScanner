@@ -138,3 +138,4 @@ app.*.map.json
 /android/app/debug
 /android/app/profile
 /android/app/release
+flutter_application_1/assets/model/\n*.rar

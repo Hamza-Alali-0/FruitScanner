@@ -103,6 +103,7 @@ class _SignInScreenState extends State<SignInScreen>
 
   Future<void> _showForgotPasswordDialog() async {
     final emailController = TextEditingController(text: _emailController.text);
+    bool isSheetActive = true;
 
     await showModalBottomSheet<void>(
       context: context,
@@ -196,21 +197,21 @@ class _SignInScreenState extends State<SignInScreen>
                               try {
                                 await FirebaseAuth.instance
                                     .sendPasswordResetEmail(email: email);
-                                if (!mounted) return;
+                                if (!mounted || !isSheetActive) return;
                                 Navigator.pop(context);
                                 AppSnackbars.success(
                                   this.context,
                                   'Email de réinitialisation envoyé.',
                                 );
                               } on FirebaseAuthException catch (e) {
-                                if (!mounted) return;
+                                if (!mounted || !isSheetActive) return;
                                 setStateSheet(() => sending = false);
                                 AppSnackbars.error(
                                   this.context,
                                   _mapAuthError(e),
                                 );
                               } catch (e) {
-                                if (!mounted) return;
+                                if (!mounted || !isSheetActive) return;
                                 setStateSheet(() => sending = false);
                                 AppSnackbars.error(this.context, 'Erreur: $e');
                               }
@@ -248,7 +249,7 @@ class _SignInScreenState extends State<SignInScreen>
           },
         );
       },
-    );
+    ).then((_) => isSheetActive = false);
 
     emailController.dispose();
   }

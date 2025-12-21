@@ -119,8 +119,12 @@ flutter:
 # `flutter pub get` then
 # `flutter pub run flutter_native_splash:create`
 flutter_native_splash:
+  # Light mode background + dark logo
   color: "#ffffff"
-  image: assets/images/logo/applogo/logo_white.png
+  image: assets/images/logo/applogo/logo_dark.png
+  # Dark mode background + light logo
+  color_dark: "#000000"
+  image_dark: assets/images/logo/applogo/logo_white.png
   android: true
   ios: true
   web: false

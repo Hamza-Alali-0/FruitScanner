@@ -19,12 +19,10 @@ import 'stock_screen.dart';
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
-  // Load .env file to avoid NotInitializedError when accessing dotenv.env
   try {
     await dotenv.load(fileName: '.env');
   } catch (e) {
-    // If .env doesn't exist or fails to load, log but don't crash
-    // ignore: avoid_print
+    
     print('Warning: .env file not loaded: $e');
   }
 
@@ -73,7 +71,6 @@ class MyApp extends StatelessWidget {
   }
 }
 
-// Smart routing: checks onboarding completion and auth state
 class AppInitializer extends StatelessWidget {
   const AppInitializer({super.key});
 
@@ -81,18 +78,15 @@ class AppInitializer extends StatelessWidget {
     final prefs = await SharedPreferences.getInstance();
     final hasSeenOnboarding = prefs.getBool('has_seen_onboarding') ?? false;
 
-    // If onboarding not seen, show it
     if (!hasSeenOnboarding) {
       return '/onboarding';
     }
 
-    // Check if user is logged in
     final currentUser = FirebaseAuth.instance.currentUser;
     if (currentUser != null) {
       return '/home';
     }
 
-    // Otherwise show welcome screen
     return '/welcome';
   }
 

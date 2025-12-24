@@ -35,7 +35,6 @@ class _AppDrawerState extends State<AppDrawer> {
               child: ListView(
                 padding: const EdgeInsets.symmetric(horizontal: 16),
                 children: [
-                  // Classification collapsible section
                   _buildCollapsibleSection(
                     title: 'Classification',
                     icon: Icons.category_rounded,
@@ -69,7 +68,6 @@ class _AppDrawerState extends State<AppDrawer> {
                     ],
                   ),
                   const SizedBox(height: 8),
-                  // Outils collapsible section
                   _buildCollapsibleSection(
                     title: 'Outils',
                     icon: Icons.build_rounded,
@@ -130,7 +128,6 @@ class _AppDrawerState extends State<AppDrawer> {
           margin: const EdgeInsets.all(12),
           child: Column(
             children: [
-              // Photo (fallback to logo)
               Container(
                 width: 70,
                 height: 70,
@@ -277,7 +274,6 @@ class _AppDrawerState extends State<AppDrawer> {
   }) {
     return Column(
       children: [
-        // Section header (larger pill with icon and chevron)
         GestureDetector(
           onTap: onToggle,
           child: Container(
@@ -314,7 +310,6 @@ class _AppDrawerState extends State<AppDrawer> {
                   ),
                 ),
                 const Spacer(),
-                // Chevon inside a subtle circle to show affordance
                 AnimatedContainer(
                   duration: const Duration(milliseconds: 200),
                   padding: const EdgeInsets.all(6),
@@ -344,7 +339,6 @@ class _AppDrawerState extends State<AppDrawer> {
           ),
         ),
 
-        // Expandable content (white cards with spacing)
         AnimatedCrossFade(
           firstChild: const SizedBox.shrink(),
           secondChild: Padding(

@@ -277,7 +277,6 @@ class _HomeScreenState extends State<HomeScreen> {
                                     isDense: true,
                                   ),
                                   onSubmitted: (value) {
-                                    // Trigger search
                                     setState(() {
                                       _searchQuery = value.toLowerCase();
                                     });
@@ -378,7 +377,6 @@ class _HomeScreenState extends State<HomeScreen> {
           borderRadius: BorderRadius.circular(20),
           child: Stack(
             children: [
-              // Full-background image carousel
               PageView.builder(
                 controller: _promoPageController,
                 itemCount: _promoImages.length,
@@ -398,7 +396,6 @@ class _HomeScreenState extends State<HomeScreen> {
                   );
                 },
               ),
-              // Dark overlay for text readability
               Container(
                 decoration: BoxDecoration(
                   gradient: LinearGradient(
@@ -411,7 +408,6 @@ class _HomeScreenState extends State<HomeScreen> {
                   ),
                 ),
               ),
-              // Overlay content
               Padding(
                 padding: const EdgeInsets.symmetric(
                   horizontal: 18,
@@ -443,7 +439,6 @@ class _HomeScreenState extends State<HomeScreen> {
                   ],
                 ),
               ),
-              // Indicator dots
               Positioned(
                 right: 16,
                 bottom: 16,
@@ -496,7 +491,6 @@ class _HomeScreenState extends State<HomeScreen> {
           ),
         ),
         const SizedBox(height: 25),
-        // Filters
         SizedBox(
           height: 40,
           child: ListView.builder(
@@ -531,7 +525,6 @@ class _HomeScreenState extends State<HomeScreen> {
           ),
         ),
         const SizedBox(height: 16),
-        // Content - 2 column grid layout
         StreamBuilder<List<ClassificationResult>>(
           stream: _activeLatestStream,
           builder: (context, snapshot) {
@@ -574,7 +567,6 @@ class _HomeScreenState extends State<HomeScreen> {
               );
             }
 
-            // Filter by search query
             final filteredResults = _searchQuery.isEmpty
                 ? results
                 : results.where((r) {
@@ -656,7 +648,6 @@ class _HomeScreenState extends State<HomeScreen> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            // Image (top) — reduced height to avoid overflow
             Expanded(
               flex: 3,
               child: ClipRRect(
@@ -697,7 +688,6 @@ class _HomeScreenState extends State<HomeScreen> {
                 ),
               ),
             ),
-            // Info (type/confidence, name, date)
             Expanded(
               flex: 4,
               child: Padding(
@@ -728,7 +718,7 @@ class _HomeScreenState extends State<HomeScreen> {
                         ),
                         const Spacer(),
                         Text(
-                          '${(result.confidence * 100).toStringAsFixed(1)}%',
+                          '${result.confidence.toStringAsFixed(1)}%',
                           style: TextStyle(
                             color: confidenceColor,
                             fontSize: 12,
@@ -780,8 +770,8 @@ class _HomeScreenState extends State<HomeScreen> {
   }
 
   Color _getConfidenceColor(double confidence) {
-    if (confidence >= 0.8) return Colors.green;
-    if (confidence >= 0.6) return Colors.orange;
+    if (confidence >= 80) return Colors.green;
+    if (confidence >= 60) return Colors.orange;
     return Colors.red;
   }
 
@@ -1064,7 +1054,6 @@ class _HomeScreenState extends State<HomeScreen> {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              // Header
               Container(
                 padding: const EdgeInsets.all(20),
                 decoration: BoxDecoration(
@@ -1108,15 +1097,15 @@ class _HomeScreenState extends State<HomeScreen> {
                   ],
                 ),
               ),
-              // Content
+              
               Flexible(
                 child: SingleChildScrollView(
                   padding: const EdgeInsets.all(20),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      // Image or Icon
-                      if (result.type == 'Vocal' || result.type == 'Stock')
+
+                       if (result.type == 'Vocal' || result.type == 'Stock')
                         Center(
                           child: Container(
                             width: 120,
@@ -1147,7 +1136,6 @@ class _HomeScreenState extends State<HomeScreen> {
                           ),
                         ),
                       const SizedBox(height: 20),
-                      // Title
                       Text(
                         'Titre',
                         style: TextStyle(
@@ -1166,7 +1154,6 @@ class _HomeScreenState extends State<HomeScreen> {
                         ),
                       ),
                       const SizedBox(height: 16),
-                      // Result
                       Text(
                         'Résultat',
                         style: TextStyle(
@@ -1185,7 +1172,6 @@ class _HomeScreenState extends State<HomeScreen> {
                         ),
                       ),
                       const SizedBox(height: 16),
-                      // Confidence
                       Row(
                         children: [
                           Expanded(
@@ -1202,7 +1188,7 @@ class _HomeScreenState extends State<HomeScreen> {
                                 ),
                                 const SizedBox(height: 4),
                                 Text(
-                                  '${(result.confidence * 100).toStringAsFixed(1)}%',
+                                  '${result.confidence.toStringAsFixed(1)}%',
                                   style: TextStyle(
                                     fontSize: 24,
                                     fontWeight: FontWeight.bold,
@@ -1268,7 +1254,5 @@ class _HomeScreenState extends State<HomeScreen> {
     }
   }
 
-  // tools grid removed
 }
 
-// _ToolCard removed

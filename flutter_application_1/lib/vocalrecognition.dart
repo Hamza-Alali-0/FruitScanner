@@ -78,8 +78,6 @@ class _VocalRecognitionScreenState extends State<VocalRecognitionScreen>
         }
       }
     } on MissingPluginException catch (e) {
-      // Permission plugin not available (likely hot-reloaded after adding plugin).
-      // Fall back to initializing speech_to_text which may handle permissions itself.
       print('Permission plugin missing in _requestPermissions: $e');
       await _initSpeech();
     } catch (e) {
@@ -119,7 +117,6 @@ class _VocalRecognitionScreenState extends State<VocalRecognitionScreen>
       await _flutterTts.setSpeechRate(0.6);
       await _flutterTts.setVolume(1.0);
     } catch (e) {
-      // ignore errors
     }
     _flutterTts.setCompletionHandler(() {
       if (mounted) {
@@ -147,7 +144,6 @@ class _VocalRecognitionScreenState extends State<VocalRecognitionScreen>
 
   Future<void> _toggleListening() async {
     if (!_isListening) {
-      // Check microphone permission. Wrap plugin call to avoid MissingPluginException
       bool permissionGranted = false;
       try {
         var micStatus = await Permission.microphone.status;
@@ -256,7 +252,8 @@ class _VocalRecognitionScreenState extends State<VocalRecognitionScreen>
           result: response.length > 100
               ? '${response.substring(0, 100)}...'
               : response,
-          confidence: 100.0,
+          confidence:
+              95.0, // Reasonable confidence for successful vocal recognition
           imageBytes: Uint8List(0), // Vocal has no image - pass empty bytes
         );
       } catch (e) {

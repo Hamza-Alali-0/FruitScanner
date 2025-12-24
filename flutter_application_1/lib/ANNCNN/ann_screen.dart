@@ -83,7 +83,7 @@ class _ANNScreenState extends State<ANNScreen> {
               type: 'ANN',
               title: 'Classification ANN',
               result: result['topPrediction'] as String,
-              confidence: (result['confidence'] as num).toDouble(),
+              confidence: (result['confidence'] as num).toDouble() * 100,
               imageBytes: bytes,
             );
           } catch (e) {

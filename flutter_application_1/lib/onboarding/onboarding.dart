@@ -71,7 +71,6 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
             constraints: BoxConstraints(maxWidth: maxContentWidth),
             child: Column(
               children: [
-                // Top bar: logo (center) and Skip button (right)
                 Padding(
                   padding: const EdgeInsets.all(16.0),
                   child: Row(
@@ -91,7 +90,6 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                           ),
                         ),
                       ),
-                      // Skip button on the right
                       TextButton(
                         onPressed: _navigateToWelcome,
                         child: Text(
@@ -106,7 +104,6 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                     ],
                   ),
                 ),
-                // PageView
                 Expanded(
                   child: PageView.builder(
                     controller: _pageController,
@@ -121,7 +118,6 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                     },
                   ),
                 ),
-                // Page indicators
                 Padding(
                   padding: const EdgeInsets.symmetric(vertical: 20.0),
                   child: Row(
@@ -143,13 +139,11 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                     ),
                   ),
                 ),
-                // Navigation buttons
                 Padding(
                   padding: const EdgeInsets.all(24.0),
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      // Back button (invisible on first page)
                       _currentPage > 0
                           ? TextButton(
                               onPressed: () {
@@ -167,7 +161,6 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                               ),
                             )
                           : const SizedBox(width: 80),
-                      // Next/Get Started button
                       ElevatedButton(
                         onPressed: _onNextPressed,
                         style: ElevatedButton.styleFrom(
@@ -227,7 +220,6 @@ class OnboardingPage extends StatelessWidget {
     final screenHeight = MediaQuery.of(context).size.height;
     final isWideScreen = screenWidth > 600;
     final maxContentWidth = isWideScreen ? 500.0 : screenWidth;
-    // Dynamic image height based on available space
     final imageHeight = (screenHeight * 0.35).clamp(150.0, 300.0);
 
     return Center(
@@ -238,7 +230,6 @@ class OnboardingPage extends StatelessWidget {
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              // Image container with shadow
               Container(
                 height: imageHeight,
                 width: double.infinity,
@@ -246,7 +237,7 @@ class OnboardingPage extends StatelessWidget {
                   borderRadius: BorderRadius.circular(20),
                   boxShadow: const [
                     BoxShadow(
-                      color: Color(0x1A000000), // black with 10% opacity
+                      color: Color(0x1A000000), 
                       blurRadius: 20,
                       offset: Offset(0, 10),
                     ),
@@ -273,7 +264,6 @@ class OnboardingPage extends StatelessWidget {
                 ),
               ),
               const SizedBox(height: 32),
-              // Title
               Text(
                 data.title,
                 style: const TextStyle(
@@ -284,7 +274,7 @@ class OnboardingPage extends StatelessWidget {
                 textAlign: TextAlign.center,
               ),
               const SizedBox(height: 12),
-              // Description
+              
               Text(
                 data.description,
                 style: TextStyle(

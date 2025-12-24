@@ -256,7 +256,6 @@ class _SignInScreenState extends State<SignInScreen>
 
   @override
   Widget build(BuildContext context) {
-    // System UI overlay style for premium feel
     SystemChrome.setSystemUIOverlayStyle(SystemUiOverlayStyle.dark);
 
     return Scaffold(
@@ -274,7 +273,6 @@ class _SignInScreenState extends State<SignInScreen>
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     const SizedBox(height: 20),
-                    // Top Bar with Logo
                     Row(
                       children: [
                         GestureDetector(
@@ -317,7 +315,6 @@ class _SignInScreenState extends State<SignInScreen>
                     ),
                     const SizedBox(height: 40),
 
-                    // Big Title
                     const Text(
                       "Let's sign you in.",
                       style: TextStyle(
@@ -330,7 +327,6 @@ class _SignInScreenState extends State<SignInScreen>
                     ),
                     const SizedBox(height: 25),
 
-                    // Inputs
                     _buildTextField(
                       controller: _emailController,
                       label: 'Email',
@@ -347,7 +343,6 @@ class _SignInScreenState extends State<SignInScreen>
                       isPassword: true,
                     ),
 
-                    // Forgot Password
                     Align(
                       alignment: Alignment.centerRight,
                       child: TextButton(
@@ -367,7 +362,6 @@ class _SignInScreenState extends State<SignInScreen>
 
                     const SizedBox(height: 32),
 
-                    // Main Button
                     SizedBox(
                       width: double.infinity,
                       height: 64,
@@ -402,7 +396,7 @@ class _SignInScreenState extends State<SignInScreen>
 
                     const SizedBox(height: 40),
 
-                    // Divider
+                    
                     Row(
                       children: [
                         Expanded(child: Divider(color: Colors.grey[200])),
@@ -421,7 +415,6 @@ class _SignInScreenState extends State<SignInScreen>
                     ),
                     const SizedBox(height: 32),
 
-                    // Social Buttons
                     Row(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
@@ -433,7 +426,6 @@ class _SignInScreenState extends State<SignInScreen>
 
                     const SizedBox(height: 40),
 
-                    // Register Link
                     Row(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [

@@ -7,7 +7,7 @@ import 'package:tflite_flutter/tflite_flutter.dart';
 import 'fruit_classifier_service.dart';
 
 class FruitClassifierService {
-  static const String _annModelPath = 'assets/model/ANN/fruit_finetuned.tflite';
+  static const String _annModelPath = 'assets/model/ANN/fruit_ann_model.tflite';
   static const String _annLabelsPath = 'assets/model/ANN/labels.txt';
   static const String _cnnModelPath = 'assets/model/CNN/fruit_model.tflite';
   static const String _cnnLabelsPath =

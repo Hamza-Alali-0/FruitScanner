@@ -289,7 +289,6 @@ Write 2-3 complete sentences. End with a clear conclusion.
           '$symbol - ${stockData['changePercent'] >= 0 ? '↑' : '↓'} ${stockData['changePercent'].toStringAsFixed(2)}%';
       final result = '${stockData['currentPrice']} ${stockData['currency']}';
 
-      // Use absolute change percentage as "confidence"
       final confidence = stockData['changePercent'].abs().toDouble();
 
       await historyService.saveClassification(
@@ -299,7 +298,7 @@ Write 2-3 complete sentences. End with a clear conclusion.
             ? '${analysis.substring(0, 150)}...'
             : analysis,
         confidence: confidence > 100 ? 100 : confidence,
-        imageBytes: Uint8List(0), // No image for stocks
+        imageBytes: Uint8List(0), 
       );
     } catch (e) {
       debugPrint('Error saving to history: $e');
@@ -324,7 +323,6 @@ Write 2-3 complete sentences. End with a clear conclusion.
       ),
       body: Column(
         children: [
-          // Search bar
           Padding(
             padding: const EdgeInsets.all(16),
             child: Container(
@@ -362,7 +360,6 @@ Write 2-3 complete sentences. End with a clear conclusion.
             ),
           ),
 
-          // Popular stocks
           if (_stockData == null && !_isLoading)
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 16),
@@ -423,7 +420,6 @@ Write 2-3 complete sentences. End with a clear conclusion.
 
           const SizedBox(height: 20),
 
-          // Results area
           Expanded(
             child: SingleChildScrollView(
               child: _isLoading
@@ -529,7 +525,6 @@ Write 2-3 complete sentences. End with a clear conclusion.
       padding: const EdgeInsets.all(16),
       child: Column(
         children: [
-          // Stock info card
           Container(
             width: double.infinity,
             padding: const EdgeInsets.all(20),
@@ -546,7 +541,7 @@ Write 2-3 complete sentences. End with a clear conclusion.
             ),
             child: Column(
               children: [
-                // Symbol
+                
                 Container(
                   padding: const EdgeInsets.symmetric(
                     horizontal: 16,
@@ -578,7 +573,6 @@ Write 2-3 complete sentences. End with a clear conclusion.
                 ),
                 const SizedBox(height: 20),
 
-                // Current price
                 Text(
                   '${_stockData!['currentPrice'].toStringAsFixed(2)} ${_stockData!['currency']}',
                   style: const TextStyle(
@@ -589,7 +583,6 @@ Write 2-3 complete sentences. End with a clear conclusion.
                 ),
                 const SizedBox(height: 8),
 
-                // Change
                 Container(
                   padding: const EdgeInsets.symmetric(
                     horizontal: 14,
@@ -623,7 +616,6 @@ Write 2-3 complete sentences. End with a clear conclusion.
                 ),
                 const SizedBox(height: 20),
 
-                // Additional info
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceAround,
                   children: [
@@ -644,7 +636,6 @@ Write 2-3 complete sentences. End with a clear conclusion.
 
           const SizedBox(height: 20),
 
-          // Gemini analysis card
           if (_geminiAnalysis != null)
             Container(
               width: double.infinity,

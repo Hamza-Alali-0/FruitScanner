@@ -366,8 +366,6 @@ class _ProfileScreenState extends State<ProfileScreen> {
 
       final bytes = await file.readAsBytes();
 
-      // Resize/compress to stay under Firestore 1MiB document limit.
-      // (Firestore will reject too-large writes; rules may also block.)
       String b64;
       final decoded = img.decodeImage(bytes);
       if (decoded != null) {

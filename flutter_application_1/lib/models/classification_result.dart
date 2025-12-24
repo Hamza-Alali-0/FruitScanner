@@ -2,11 +2,11 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 
 class ClassificationResult {
   final String id;
-  final String type; // 'CNN', 'ANN', 'Stock', 'Vocal'
+  final String type; 
   final String title;
   final String result;
   final double confidence;
-  final String imageBase64; // Base64 encoded image
+  final String imageBase64; 
   final DateTime timestamp;
 
   ClassificationResult({
@@ -47,7 +47,7 @@ class ClassificationResult {
     );
   }
 
-  // Create from map (for local use)
+  // Create from map 
   factory ClassificationResult.fromMap(Map<String, dynamic> map, String id) {
     return ClassificationResult(
       id: id,

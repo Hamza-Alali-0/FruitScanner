@@ -139,7 +139,6 @@ class _SignUpScreenState extends State<SignUpScreen> {
                   mainAxisSize: MainAxisSize.min,
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    // Back Button and Logo
                     Row(
                       children: [
                         IconButton(
@@ -168,7 +167,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
                       ],
                     ),
                     const SizedBox(height: 40),
-                    // Title
+                    
                     const Text(
                       "Let's create\nyour account.",
                       style: TextStyle(
@@ -181,31 +180,28 @@ class _SignUpScreenState extends State<SignUpScreen> {
                     ),
                     const SizedBox(height: 25),
 
-                    // First/Last name
                     _buildTextField(
                       controller: _firstNameController,
                       label: 'First Name',
-                      hint: 'John',
+                      hint: 'Ahmed',
                       icon: Icons.person_outline_rounded,
                     ),
                     const SizedBox(height: 16),
                     _buildTextField(
                       controller: _lastNameController,
                       label: 'Last Name',
-                      hint: 'Doe',
+                      hint: 'Mohamed',
                       icon: Icons.person_outline_rounded,
                     ),
                     const SizedBox(height: 24),
-                    // Email Field
                     _buildTextField(
                       controller: _emailController,
                       label: 'Email',
-                      hint: 'name@example.com',
+                      hint: 'ahmed@example.com',
                       icon: Icons.alternate_email_rounded,
                       keyboardType: TextInputType.emailAddress,
                     ),
                     const SizedBox(height: 24),
-                    // Password Field
                     _buildTextField(
                       controller: _passwordController,
                       label: 'Password',
@@ -218,7 +214,6 @@ class _SignUpScreenState extends State<SignUpScreen> {
                       },
                     ),
                     const SizedBox(height: 24),
-                    // Confirm Password Field
                     _buildTextField(
                       controller: _confirmController,
                       label: 'Confirm Password',
@@ -231,7 +226,6 @@ class _SignUpScreenState extends State<SignUpScreen> {
                       },
                     ),
                     const SizedBox(height: 32),
-                    // Sign Up Button
                     SizedBox(
                       width: double.infinity,
                       height: 64,
@@ -318,7 +312,6 @@ class _SignUpScreenState extends State<SignUpScreen> {
                       ),
                     ),
                     const SizedBox(height: 40),
-                    // Divider
                     Row(
                       children: [
                         Expanded(child: Divider(color: Colors.grey[200])),
@@ -336,7 +329,6 @@ class _SignUpScreenState extends State<SignUpScreen> {
                       ],
                     ),
                     const SizedBox(height: 32),
-                    // Social Buttons
                     Row(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
@@ -346,7 +338,6 @@ class _SignUpScreenState extends State<SignUpScreen> {
                       ],
                     ),
                     const SizedBox(height: 40),
-                    // Sign In Link
                     Row(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [

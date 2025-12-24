@@ -12,13 +12,11 @@ class WelcomeScreen extends StatelessWidget {
       body: SingleChildScrollView(
         child: Column(
           children: [
-            // Top Image Section with Overlapping Cards
             SizedBox(
               height: size.height * 0.55,
               child: Stack(
                 alignment: Alignment.topCenter,
                 children: [
-                  // Main Background Image
                   Container(
                     height: size.height * 0.45,
                     width: double.infinity,
@@ -47,7 +45,6 @@ class WelcomeScreen extends StatelessWidget {
                     ),
                   ),
 
-                  // Floating Images Row
                   Positioned(
                     bottom: 0,
                     left: 0,
@@ -79,7 +76,6 @@ class WelcomeScreen extends StatelessWidget {
 
             const SizedBox(height: 40),
 
-            // Text Content
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 32.0),
               child: Column(
@@ -115,7 +111,6 @@ class WelcomeScreen extends StatelessWidget {
 
             const SizedBox(height: 50),
 
-            // Get Started Button - Black style matching app theme
             Padding(
               padding: const EdgeInsets.symmetric(
                 horizontal: 32.0,

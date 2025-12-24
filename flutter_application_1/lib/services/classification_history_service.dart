@@ -39,8 +39,14 @@ class ClassificationHistoryService {
 
   // Get all classifications ordered by timestamp (newest first)
   Stream<List<ClassificationResult>> getAllClassifications() {
+    final user = FirebaseAuth.instance.currentUser;
+    if (user == null) {
+      return Stream.value([]);
+    }
+
     return _firestore
         .collection(_collectionName)
+        .where('userId', isEqualTo: user.uid)
         .orderBy('timestamp', descending: true)
         .snapshots()
         .map((snapshot) {
@@ -52,8 +58,14 @@ class ClassificationHistoryService {
 
   // Get classifications filtered by type
   Stream<List<ClassificationResult>> getClassificationsByType(String type) {
+    final user = FirebaseAuth.instance.currentUser;
+    if (user == null) {
+      return Stream.value([]);
+    }
+
     return _firestore
         .collection(_collectionName)
+        .where('userId', isEqualTo: user.uid)
         .where('type', isEqualTo: type)
         .orderBy('timestamp', descending: true)
         .snapshots()
@@ -68,8 +80,14 @@ class ClassificationHistoryService {
   Stream<List<ClassificationResult>> getLatestClassifications({
     int limit = 10,
   }) {
+    final user = FirebaseAuth.instance.currentUser;
+    if (user == null) {
+      return Stream.value([]);
+    }
+
     return _firestore
         .collection(_collectionName)
+        .where('userId', isEqualTo: user.uid)
         .orderBy('timestamp', descending: true)
         .limit(limit)
         .snapshots()
@@ -85,8 +103,14 @@ class ClassificationHistoryService {
     String type, {
     int limit = 5,
   }) {
+    final user = FirebaseAuth.instance.currentUser;
+    if (user == null) {
+      return Stream.value([]);
+    }
+
     return _firestore
         .collection(_collectionName)
+        .where('userId', isEqualTo: user.uid)
         .where('type', isEqualTo: type)
         .orderBy('timestamp', descending: true)
         .limit(limit)
@@ -110,8 +134,16 @@ class ClassificationHistoryService {
   // Delete all classifications
   Future<void> clearAllHistory() async {
     try {
+      final user = FirebaseAuth.instance.currentUser;
+      if (user == null) {
+        throw Exception('User not authenticated');
+      }
+
       final batch = _firestore.batch();
-      final snapshot = await _firestore.collection(_collectionName).get();
+      final snapshot = await _firestore
+          .collection(_collectionName)
+          .where('userId', isEqualTo: user.uid)
+          .get();
 
       for (var doc in snapshot.docs) {
         batch.delete(doc.reference);
@@ -126,7 +158,15 @@ class ClassificationHistoryService {
   // Get count by type
   Future<Map<String, int>> getCountsByType() async {
     try {
-      final snapshot = await _firestore.collection(_collectionName).get();
+      final user = FirebaseAuth.instance.currentUser;
+      if (user == null) {
+        return {};
+      }
+
+      final snapshot = await _firestore
+          .collection(_collectionName)
+          .where('userId', isEqualTo: user.uid)
+          .get();
       final counts = <String, int>{};
 
       for (var doc in snapshot.docs) {

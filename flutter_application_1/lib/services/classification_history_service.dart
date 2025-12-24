@@ -17,7 +17,6 @@ class ClassificationHistoryService {
     required Uint8List imageBytes,
   }) async {
     try {
-      // Convert image bytes to base64
       final String imageBase64 = base64Encode(imageBytes);
       final user = FirebaseAuth.instance.currentUser;
 
@@ -37,7 +36,6 @@ class ClassificationHistoryService {
     }
   }
 
-  // Get all classifications ordered by timestamp (newest first)
   Stream<List<ClassificationResult>> getAllClassifications() {
     final user = FirebaseAuth.instance.currentUser;
     if (user == null) {
@@ -56,7 +54,6 @@ class ClassificationHistoryService {
         });
   }
 
-  // Get classifications filtered by type
   Stream<List<ClassificationResult>> getClassificationsByType(String type) {
     final user = FirebaseAuth.instance.currentUser;
     if (user == null) {
@@ -76,7 +73,6 @@ class ClassificationHistoryService {
         });
   }
 
-  // Get latest N classifications
   Stream<List<ClassificationResult>> getLatestClassifications({
     int limit = 10,
   }) {

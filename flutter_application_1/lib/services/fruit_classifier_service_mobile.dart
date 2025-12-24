@@ -21,17 +21,17 @@ class FruitClassifierService {
   List<String>? _labels;
   int _inputHeight = 224;
   int _inputWidth = 224;
-  int _outputSize = 8; // Will be updated from model
+  int _outputSize = 8; 
   TensorType? _inputType;
   TensorType? _outputType;
 
-  // Get expected input size based on model variant
+  
   int get _expectedInputSize {
     switch (modelVariant) {
       case FruitModelVariant.ann:
-        return 128; // ANN trained on 128x128
+        return 128; 
       case FruitModelVariant.cnn:
-        return 224; // CNN trained on 224x224
+        return 224; 
     }
   }
 
@@ -63,7 +63,6 @@ class FruitClassifierService {
       final inputShape = inputTensor.shape;
       _inputType = inputTensor.type;
 
-      // Override with expected size to ensure correct preprocessing
       _inputHeight = _expectedInputSize;
       _inputWidth = _expectedInputSize;
 
@@ -158,13 +157,9 @@ class FruitClassifierService {
       height: _inputHeight,
     );
 
-    // Both CNN and ANN models have preprocessing layers built-in:
-    // - CNN has tf.keras.applications.mobilenet_v2.preprocess_input
-    // - ANN has layers.Rescaling(1./255)
-    // So we provide raw [0, 255] values and let the model preprocess
+ 
 
     if (_inputType == TensorType.uint8 || _inputType == TensorType.int8) {
-      // Integer input: provide raw uint8 values [0, 255]
       return List.generate(
         1,
         (_) => List.generate(
@@ -177,11 +172,8 @@ class FruitClassifierService {
       );
     }
 
-    // Float input:
-    // CNN has preprocessing layer built-in, needs [0, 255]
-    // ANN's Rescaling layer might not convert properly to TFLite, so normalize manually
+    
     if (modelVariant == FruitModelVariant.ann) {
-      // ANN: manually normalize to [0, 1] since TFLite conversion may drop Rescaling layer
       return List.generate(
         1,
         (_) => List.generate(
@@ -193,7 +185,6 @@ class FruitClassifierService {
         ),
       );
     } else {
-      // CNN: provide [0, 255] for MobileNetV2's internal preprocessing
       return List.generate(
         1,
         (_) => List.generate(

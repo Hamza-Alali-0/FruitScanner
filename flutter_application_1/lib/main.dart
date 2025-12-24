@@ -22,7 +22,6 @@ Future<void> main() async {
   try {
     await dotenv.load(fileName: '.env');
   } catch (e) {
-    
     print('Warning: .env file not loaded: $e');
   }
 

@@ -154,8 +154,7 @@ class _VocalRecognitionScreenState extends State<VocalRecognitionScreen>
           permissionGranted = micStatus.isGranted;
         }
       } on MissingPluginException catch (e) {
-        // Permission plugin missing at runtime (likely hot-reload after adding plugin).
-        // Fall back to allowing speech_to_text to initialize and manage permissions.
+      
         print('Permission plugin missing: $e');
         permissionGranted = true;
       } catch (e) {
@@ -170,7 +169,6 @@ class _VocalRecognitionScreenState extends State<VocalRecognitionScreen>
         return;
       }
 
-      // Initialize speech if needed
       if (!_speech.isAvailable) {
         bool available = await _initSpeech();
         if (!available) {
@@ -188,7 +186,6 @@ class _VocalRecognitionScreenState extends State<VocalRecognitionScreen>
         }
       }
 
-      // Start listening
       setState(() {
         _isListening = true;
         _text = '';
@@ -244,7 +241,6 @@ class _VocalRecognitionScreenState extends State<VocalRecognitionScreen>
         _geminiResponse = response;
       });
 
-      // Save to Firestore history with type='Vocal'
       try {
         await ClassificationHistoryService().saveClassification(
           type: 'Vocal',
@@ -253,11 +249,10 @@ class _VocalRecognitionScreenState extends State<VocalRecognitionScreen>
               ? '${response.substring(0, 100)}...'
               : response,
           confidence:
-              95.0, // Reasonable confidence for successful vocal recognition
-          imageBytes: Uint8List(0), // Vocal has no image - pass empty bytes
+              95.0, 
+          imageBytes: Uint8List(0), 
         );
       } catch (e) {
-        // Log but don't block the flow if saving fails
         print('Failed to save vocal result to history: $e');
       }
 
@@ -299,7 +294,6 @@ class _VocalRecognitionScreenState extends State<VocalRecognitionScreen>
   }
 
   Future<String> _callGemini(String prompt, String apiKey) async {
-    // Try to list available models first so we can pick a supported generation model.
     List<String> availableModels = [];
     try {
       final listUri = Uri.parse(
@@ -316,10 +310,8 @@ class _VocalRecognitionScreenState extends State<VocalRecognitionScreen>
             [];
       }
     } catch (e) {
-      // ignore — we'll try a sensible default model below
     }
 
-    // Preferred order for text generation
     final preferredOrder = [
       'gemini-2.5-flash',
       'gemini-2.5-pro',
@@ -337,13 +329,12 @@ class _VocalRecognitionScreenState extends State<VocalRecognitionScreen>
       );
       if (found.isNotEmpty) {
         selectedModelName =
-            found; // full resource name e.g. 'models/gemini-2.5-flash'
+            found; 
         break;
       }
     }
 
     if (selectedModelName.isEmpty) {
-      // fallback to any gemini model
       final anyGemini = availableModels.firstWhere(
         (m) => m.contains('gemini'),
         orElse: () => '',
@@ -352,7 +343,6 @@ class _VocalRecognitionScreenState extends State<VocalRecognitionScreen>
     }
 
     if (selectedModelName.isEmpty) {
-      // last resort default
       selectedModelName = 'models/gemini-2.5-flash';
     }
 
@@ -473,7 +463,6 @@ class _VocalRecognitionScreenState extends State<VocalRecognitionScreen>
           child: Column(
             children: [
               const SizedBox(height: 20),
-              // Header text
               Text(
                 _isListening ? 'Écoute en cours...' : 'Appuyez pour parler',
                 style: TextStyle(
@@ -490,7 +479,6 @@ class _VocalRecognitionScreenState extends State<VocalRecognitionScreen>
               ),
               const SizedBox(height: 40),
 
-              // Mic button with pulse animation using Lottie
               GestureDetector(
                 onTap: _isLoading ? null : _toggleListening,
                 child: AnimatedBuilder(
@@ -534,7 +522,6 @@ class _VocalRecognitionScreenState extends State<VocalRecognitionScreen>
                 ),
               ),
               const SizedBox(height: 16),
-              // Status indicator
               AnimatedContainer(
                 duration: const Duration(milliseconds: 300),
                 padding: const EdgeInsets.symmetric(
@@ -580,7 +567,6 @@ class _VocalRecognitionScreenState extends State<VocalRecognitionScreen>
               ),
               const SizedBox(height: 40),
 
-              // Transcription box
               Container(
                 width: double.infinity,
                 padding: const EdgeInsets.all(20),
@@ -631,7 +617,6 @@ class _VocalRecognitionScreenState extends State<VocalRecognitionScreen>
               ),
               const SizedBox(height: 16),
 
-              // Gemini Response box
               if (_geminiResponse.isNotEmpty)
                 Container(
                   width: double.infinity,
@@ -665,7 +650,6 @@ class _VocalRecognitionScreenState extends State<VocalRecognitionScreen>
                             ),
                           ),
                           const Spacer(),
-                          // TTS Toggle
                           Row(
                             children: [
                               Icon(
@@ -705,7 +689,6 @@ class _VocalRecognitionScreenState extends State<VocalRecognitionScreen>
 
               if (_geminiResponse.isNotEmpty) const SizedBox(height: 24),
 
-              // Quick commands section
               Container(
                 width: double.infinity,
                 padding: const EdgeInsets.all(16),

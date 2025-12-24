@@ -1,3 +1,5 @@
+# Ignore large model archive
+/assets/model.rar
 # Flutter/Dart common
 .dart_tool/
 .pub-cache/

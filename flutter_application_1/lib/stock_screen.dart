@@ -81,7 +81,7 @@ class _StockScreenState extends State<StockScreen> {
       final response = await http.get(url);
 
       if (response.statusCode != 200) {
-        // include body for easier debugging
+        
         debugPrint(
           'Yahoo Finance HTTP ${response.statusCode}: ${response.body}',
         );
@@ -90,7 +90,6 @@ class _StockScreenState extends State<StockScreen> {
 
       final data = json.decode(response.body);
 
-      // Defensive parsing: some fields may be absent depending on symbol
       final chart = (data['chart'] ?? {}) as Map<String, dynamic>;
       final results = chart['result'] as List<dynamic>?;
       if (results == null || results.isEmpty) {
@@ -108,7 +107,6 @@ class _StockScreenState extends State<StockScreen> {
           ? quoteList[0] as Map<String, dynamic>
           : {};
 
-      // Try several fallbacks for current price
       double? currentPrice;
       if (meta.containsKey('regularMarketPrice') &&
           meta['regularMarketPrice'] != null) {
@@ -174,7 +172,6 @@ class _StockScreenState extends State<StockScreen> {
         throw Exception('GEMINI_KEY not found in .env');
       }
 
-      // First, get available models
       final modelsUrl = Uri.parse(
         'https://generativelanguage.googleapis.com/v1/models?key=$apiKey',
       );
@@ -215,7 +212,6 @@ class _StockScreenState extends State<StockScreen> {
         throw Exception('No compatible Gemini model found');
       }
 
-      // Build the analysis prompt
       final prompt =
           '''
 Analyze this stock data for $symbol:
@@ -234,7 +230,6 @@ Provide a complete analysis covering:
 Write 2-3 complete sentences. End with a clear conclusion.
 ''';
 
-      // Call Gemini API
       final geminiUrl = Uri.parse(
         'https://generativelanguage.googleapis.com/v1/$selectedModel:generateContent?key=$apiKey',
       );

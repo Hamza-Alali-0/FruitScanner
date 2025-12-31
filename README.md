@@ -36,6 +36,10 @@
 
 ## About The Project
 
+<a href="https://github.com/Hamza-Alali-0/BudgetPlanner">
+    <img src="screens/About.jpeg" alt="Home Page" width="600">
+</a>
+
 Lensify is an intelligent mobile application built with Flutter that combines the power of artificial intelligence and machine learning to deliver cutting-edge features:
 
 - **🍎 Fruit Classification**: Advanced image recognition using ANN (Artificial Neural Network) and CNN (Convolutional Neural Network) models to identify and classify various fruits with high accuracy.
@@ -50,13 +54,14 @@ Lensify is an intelligent mobile application built with Flutter that combines th
 
 This project is built with the following technologies:
 
-* [![Flutter][Flutter.com]][Flutter-url]
-* [![Dart][Dart.com]][Dart-url]
-* [![Firebase][Firebase.com]][Firebase-url]
-* [![TensorFlow Lite][TFLite.com]][TFLite-url]
-* [![Google AI][Gemini.com]][Gemini-url]
+- [![Flutter][Flutter.com]][Flutter-url]
+- [![Dart][Dart.com]][Dart-url]
+- [![Firebase][Firebase.com]][Firebase-url]
+- [![TensorFlow Lite][TFLite.com]][TFLite-url]
+- [![Google AI][Gemini.com]][Gemini-url]
 
 <!-- Reference-style links for images -->
+
 [Flutter.com]: https://img.shields.io/badge/Flutter-02569B?style=for-the-badge&logo=flutter&logoColor=white
 [Flutter-url]: https://flutter.dev/
 [Dart.com]: https://img.shields.io/badge/Dart-0175C2?style=for-the-badge&logo=dart&logoColor=white
@@ -77,6 +82,7 @@ This project is built with the following technologies:
 The application follows a modern Flutter architecture with clean separation of concerns:
 
 **Core Features:**
+
 - `lib/main.dart` — Application entry point with Firebase initialization and routing
 - `lib/authentication/` — User authentication screens (SignIn, SignUp)
 - `lib/home/` — Home screen, navigation drawer, and profile management
@@ -89,10 +95,12 @@ The application follows a modern Flutter architecture with clean separation of c
 - `lib/ui/` — Reusable UI components
 
 **Machine Learning:**
+
 - `assets/model/` — TensorFlow Lite models (ANN/CNN) and labels
 - TFLite integration for on-device inference
 
 **Backend Services:**
+
 - Firebase Authentication for user management
 - Cloud Firestore for data persistence
 - Google Gemini AI API for intelligent responses
@@ -106,20 +114,21 @@ The application follows a modern Flutter architecture with clean separation of c
 
 Here are some screenshots of the project:
 
-| Onboarding         | Home Screen          | Fruit Classification |
-| ------------------ | -------------------- | -------------------- |
+| Onboarding                    | Home Screen       | Fruit Classification                  |
+| ----------------------------- | ----------------- | ------------------------------------- |
 | ![onboarding][onboarding-img] | ![home][home-img] | ![classification][classification-img] |
 
-| Voice Assistant    | Stock Analysis       | History              |
-| ------------------ | -------------------- | -------------------- |
+| Voice Assistant     | Stock Analysis      | History                 |
+| ------------------- | ------------------- | ----------------------- |
 | ![voice][voice-img] | ![stock][stock-img] | ![history][history-img] |
 
-[onboarding-img]: screenshots/onboarding.png
-[home-img]: screenshots/home.png
-[classification-img]: screenshots/classification.png
-[voice-img]: screenshots/voice_assistant.png
-[stock-img]: screenshots/stock_analysis.png
-[history-img]: screenshots/history.png
+[onboarding-img]: screens/drawer.jpeg
+[home-img]: screens/About.jpeg
+[classification-img]: screens/CNN.jpeg
+[voice-img]: screens/vocal.jpeg
+[stock-img]: screens/stock.jpeg
+[history-img]: screens/historique.jpeg
+
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
 <!-- GETTING STARTED -->
